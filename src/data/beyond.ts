@@ -21,18 +21,18 @@ export const beyond: Item[] = [
   },
   {
     icon: 'dices',
-    title: { en: 'Strategy', fr: 'Stratégie' },
+    title: { en: 'Games', fr: 'Jeux' },
     text: {
-      en: 'Board games and video games.',
-      fr: 'Jeux de société et jeux vidéo.',
+      en: 'Board games, video games, pétanque and Breton palet.',
+      fr: 'Jeux de société, jeux vidéo, pétanque et palet breton.',
     },
   },
   {
     icon: 'wrench',
     title: { en: 'DIY', fr: 'Bricolage' },
     text: {
-      en: 'Various and miscellaneous.',
-      fr: 'Divers & variés.',
+      en: 'Electronics, woodwork and mechanics.',
+      fr: 'Électronique, bois et mécanique.',
     },
   },
   {

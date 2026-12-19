@@ -1,4 +1,5 @@
 order: 28
+featured: false
 title: { en: Battery monitoring, fr: Supervision de batteries }
 summary:
   en: "A web HMI displaying the data of a battery monitoring system, built during my DUT."

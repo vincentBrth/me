@@ -1,26 +1,48 @@
 import type { Lang } from '../i18n/ui';
 
-type Group = { title: Record<Lang, string>; items: string[] };
+/** A tool name reads the same in both languages; anything else is translated. */
+type Item = string | Record<Lang, string>;
+type Group = { title: Record<Lang, string>; items: Item[] };
 
+/** "Toolbox" of the home page, kept in line with the skills listed in the resume. */
 export const skills: Group[] = [
   {
-    title: { en: 'Languages & systems', fr: 'Langages & systèmes' },
-    items: ['C/C++17', 'Python', 'Rust', 'Go', 'Linux', 'Docker', 'Kubernetes', 'Git'],
+    title: { en: 'Systems & monitoring', fr: 'Systèmes & supervision' },
+    items: [
+      'Linux',
+      { en: 'IP networking', fr: 'Réseaux IP' },
+      { en: 'Monitoring / HMI', fr: 'Supervision / IHM' },
+      'Grafana',
+      'Docker',
+      'SQL / PostgreSQL',
+      'Cloud',
+    ],
   },
   {
-    title: { en: 'Imaging & computer vision', fr: 'Imagerie & vision' },
-    items: ['OpenCV', '3D sensors', 'Pose estimation', 'Point clouds / ICP', 'Augmented reality', 'HDR'],
+    title: { en: 'Expertise', fr: 'Expertise' },
+    items: [
+      { en: 'Sensors & instrumentation', fr: 'Mesure et instrumentation' },
+      { en: 'Troubleshooting', fr: 'Diagnostic et dépannage' },
+      { en: 'Energy', fr: 'Énergie' },
+      { en: 'Embedded systems', fr: 'Systèmes embarqués' },
+      { en: 'Electronics', fr: 'Électronique' },
+      { en: 'On-site interventions', fr: 'Interventions sur site' },
+      { en: 'Solution architecture', fr: 'Architecture de solution' },
+    ],
   },
   {
-    title: { en: '3D, rendering & games', fr: '3D, rendu & jeux' },
-    items: ['OpenGL', 'Ray & path tracing', 'Unity / C#', 'WebGL'],
+    title: { en: 'Development', fr: 'Développement' },
+    items: ['C/C++17', 'Python', 'Web / TypeScript', 'Qt', 'Go', 'Rust', { en: 'LLM / AI agents', fr: 'LLM / agents IA' }],
   },
   {
-    title: { en: 'Web & cloud', fr: 'Web & cloud' },
-    items: ['TypeScript', 'React / React Native', 'Vue', 'Svelte', 'SQL / PostgreSQL', 'Microservices', 'Firebase'],
-  },
-  {
-    title: { en: 'Engineering', fr: 'Ingénierie' },
-    items: ['Solution architecture', 'Embedded systems', 'Electronics', 'Continuous integration', 'LLM / AI agents', 'Qt', 'Open source'],
+    title: { en: 'Imaging, 3D & games', fr: 'Imagerie, 3D & jeux' },
+    items: [
+      { en: 'Computer vision', fr: 'Vision par ordinateur' },
+      'OpenCV',
+      { en: 'Augmented reality', fr: 'Réalité augmentée' },
+      { en: 'Point clouds / ICP', fr: 'Nuages de points / ICP' },
+      'OpenGL',
+      'Unity / C#',
+    ],
   },
 ];

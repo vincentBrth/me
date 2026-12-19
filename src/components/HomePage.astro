@@ -27,7 +27,9 @@ const cvPage = withBase(site.cv[lang].page);
 const filters = (Object.keys(categories) as Category[])
   .map((c) => ({ id: c, label: categories[c][lang], count: all.filter((p) => p.data.categories.includes(c)).length }))
   .filter((f) => f.count > 0);
-const timeline = experience.filter((e) => !e.draft);
+const timeline = experience
+  .filter((e) => !e.draft)
+  .map((e) => ({ ...e, org: typeof e.org === 'string' ? e.org : e.org[lang] }));
 // Clicking a photo opens a large, optimised version rather than the source file.
 const photoLinks = await Promise.all(
   photos.map(async (p) => ({ ...p, full: (await getImage({ src: p.src, width: 1920, format: 'webp' })).src })),
@@ -133,7 +135,7 @@ const jsonLd = {
             <p class="skill-title">{g.title[lang]}</p>
             <ul class="tags">
               {g.items.map((i) => (
-                <li class="tag">{i}</li>
+                <li class="tag">{typeof i === 'string' ? i : i[lang]}</li>
               ))}
             </ul>
           </div>

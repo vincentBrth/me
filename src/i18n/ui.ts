@@ -14,9 +14,9 @@ export type Category = keyof typeof categories;
 
 export const ui = {
   en: {
-    'meta.title': 'Vincent Berthet — Engineer, vision, robotics & energy',
+    'meta.title': 'Vincent Berthet — R&D Software Engineer C/C++',
     'meta.description':
-      'Portfolio of Vincent Berthet, a hands-on French engineer working across computer vision, robotics, drones, energy and games.',
+      'Portfolio of Vincent Berthet, a curious and hands-on C/C++ software engineer: professional and personal projects connecting the digital and the real world.',
     'nav.about': 'About',
     'nav.experience': 'Experience',
     'nav.projects': 'Projects',
@@ -27,9 +27,9 @@ export const ui = {
     'nav.lang': 'Lire en français',
     'nav.skip': 'Skip to content',
     'hero.hello': 'Hi, I’m',
-    'hero.role': 'R&D Software Engineer C/C++ · Vision',
+    'hero.role': 'R&D Software Engineer C/C++',
     'hero.pitch':
-      'C/C++ software engineer, I build projects that bridge the digital and the physical: computer vision, robotics, energy. I love learning, getting it wrong until I master it, and bringing a team along to turn ideas into things that are actually useful.',
+      'A curious, hands-on C/C++ software engineer, I always have a project on the go that connects the digital and the real world: this is what now draws me to a field closer to everyday life. I love learning, getting it wrong until I master it, and bringing a team along to turn ideas into things that are actually useful.',
     'hero.available': 'Open to opportunities',
     'hero.cta.projects': 'See my work',
     'hero.cta.cv': 'My resume',
@@ -38,7 +38,7 @@ export const ui = {
     'hero.portrait': 'Portrait of Vincent Berthet rendered as ASCII art. Move the pointer over it to reveal the photo.',
     'about.title': 'About',
     'about.text': [
-      'I’m a French engineer trained in digital imaging and now turning towards vision, robotics and energy. Thanks for taking the time to get to know me!',
+      'I’m a French engineer trained in electrical engineering, then in digital imaging. A developer first and foremost, I spent five years on a video delivery product run 24/7 by major broadcasters. I’m now turning to a new challenge that combines industry, ecology and technology, on a local scale. Thanks for taking the time to get to know me!',
       'Passionate about a wide range of topics, in the real world as much as in virtual ones, I share here a selection of the projects I’ve been involved in over time: professional projects, polished personal ones and others with no pretensions. They reflect my curiosity, my passions and part of my skill set, from the most serious to the most eccentric.',
       'Deeply attached to freedom and sharing, I keep most of my sources open and I’m always happy to talk about them. Feel free to reach out to get acquainted, chat, collaborate or simply share an idea.',
     ],
@@ -64,6 +64,7 @@ export const ui = {
     'project.video': 'Video',
     'project.playVideo': 'Play the video',
     'project.videoHint': 'Loads the YouTube player.',
+    'project.videoFrom': 'Loads the video from',
     'project.wip': 'Work in progress',
     'project.featured': 'Selection',
     'project.openSource': '',
@@ -100,9 +101,9 @@ export const ui = {
     'legal.description': 'Legal notice and privacy policy of Vincent Berthet’s portfolio.',
   },
   fr: {
-    'meta.title': 'Vincent Berthet — Ingénieur, vision, robotique & énergie',
+    'meta.title': 'Vincent Berthet — Ingénieur R&D logiciel C/C++',
     'meta.description':
-      'Portfolio de Vincent Berthet, ingénieur français touche-à-tout entre vision par ordinateur, robotique, drones, énergie et jeux vidéo.',
+      'Portfolio de Vincent Berthet, ingénieur logiciel C/C++ curieux et manuel : projets professionnels et personnels qui relient le numérique au réel.',
     'nav.about': 'À propos',
     'nav.experience': 'Parcours',
     'nav.projects': 'Projets',
@@ -113,9 +114,9 @@ export const ui = {
     'nav.lang': 'Read in English',
     'nav.skip': 'Aller au contenu',
     'hero.hello': 'Salut, moi c’est',
-    'hero.role': 'Ingénieur R&D logiciel C/C++ · Vision',
+    'hero.role': 'Ingénieur R&D logiciel C/C++',
     'hero.pitch':
-      'Ingénieur logiciel C/C++, je construis des projets qui relient le numérique au réel : vision par ordinateur, robotique, énergie. J’aime apprendre, me casser les dents jusqu’à maîtriser, et embarquer une équipe pour transformer des idées en réalisations vraiment utiles.',
+      'Ingénieur logiciel C/C++, curieux et manuel, j’ai toujours un projet en cours qui relie le numérique au réel : c’est ce qui m’amène aujourd’hui vers un domaine plus proche du quotidien. J’aime apprendre, me casser les dents jusqu’à maîtriser, et embarquer une équipe pour transformer des idées en réalisations vraiment utiles.',
     'hero.available': 'Ouvert aux opportunités',
     'hero.cta.projects': 'Voir mes projets',
     'hero.cta.cv': 'Mon CV',
@@ -124,7 +125,7 @@ export const ui = {
     'hero.portrait': 'Portrait de Vincent Berthet rendu en ASCII art. Survolez-le pour révéler la photo.',
     'about.title': 'À propos',
     'about.text': [
-      'Je suis un ingénieur français formé à l’imagerie numérique et aujourd’hui tourné vers la vision, la robotique et l’énergie. Merci de prendre le temps de me découvrir !',
+      'Je suis un ingénieur français formé au génie électrique, puis à l’imagerie numérique. Développeur avant tout, j’ai passé cinq ans sur un produit de diffusion vidéo exploité 24/7 par de grands acteurs. Je me tourne désormais vers un nouveau défi qui allie industrie, écologie et technologie, à l’échelle locale. Merci de prendre le temps de me découvrir !',
       'Passionné par une multitude de sujets, aussi bien dans le réel que dans le virtuel, je partage ici un échantillon des projets dans lesquels je me suis impliqué au fil du temps : des projets professionnels, des projets personnels aboutis et d’autres sans prétention. Ils reflètent mes curiosités, mes passions et une partie de mes compétences, des plus sérieux aux plus farfelus.',
       'Attaché à la liberté et au partage, j’ouvre la plupart de mes sources et j’ai toujours plaisir à en discuter. N’hésitez pas à me contacter pour faire connaissance, échanger, collaborer ou simplement partager une idée !',
     ],
@@ -150,6 +151,7 @@ export const ui = {
     'project.video': 'Vidéo',
     'project.playVideo': 'Lire la vidéo',
     'project.videoHint': 'Charge le lecteur YouTube.',
+    'project.videoFrom': 'Charge la vidéo depuis',
     'project.wip': 'En cours de développement',
     'project.featured': 'Sélection',
     'project.openSource': '',
@@ -168,7 +170,7 @@ export const ui = {
     'project.next': 'Suivant',
     'project.docLang': 'Document en français',
     'contact.title': 'On en parle ?',
-    'contact.lead': 'Un poste, un projet, une question ou juste une idée à partager, n’hésite pas.',
+    'contact.lead': 'Un poste, un projet, une question ou juste une idée à partager, n’hésitez pas.',
     'contact.email': 'M’envoyer un e-mail',
     'contact.cv': 'Mon CV',
     'contact.phone': 'M’appeler',

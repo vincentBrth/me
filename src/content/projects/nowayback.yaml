@@ -1,0 +1,24 @@
+order: -1
+featured: true
+title: { en: NoWayBack, fr: NoWayBack }
+summary:
+  en: "An app and website blocker built as a pixel-art roguelike: each seal summons a monster that you defeat by holding out until the countdown ends."
+  fr: "Un bloqueur d'applications et de sites pensé comme un roguelike en pixel art : chaque sceau invoque un monstre, que l'on bat en tenant jusqu'à la fin du compte à rebours."
+description:
+  en: |
+    NoWayBack is my latest project: an app and website blocker built as a pixel-art roguelike. You seal away the apps and websites that distract you for a chosen time. Each seal summons a monster, which you defeat by holding out until the end of the countdown; giving in, by turning off the blocking, changing the clock or uninstalling the app, kills your hero.
+
+    Around the seals: a quest told day by day, 101 monsters, a hero who grows from warrior, mage or archer into one of 12 final classes, quests and achievements, scheduled seals and home-screen widgets. No account, no ads and no data collected: the app does not even access the internet.
+  fr: |
+    NoWayBack est mon dernier projet : un bloqueur d'applications et de sites pensé comme un roguelike en pixel art. On y scelle pour une durée choisie les applications et les sites qui nous distraient. Chaque sceau invoque un monstre, que l'on bat en tenant jusqu'à la fin du compte à rebours ; céder, en désactivant le blocage, en changeant l'heure ou en désinstallant l'application, tue le héros.
+
+    Autour des sceaux : une quête racontée jour après jour, 101 monstres, un héros qui évolue de guerrier, mage ou archer jusqu'à l'une des 12 classes finales, des quêtes et des succès, des sceaux programmés et des widgets pour l'écran d'accueil. Ni compte, ni publicité, ni donnée collectée : l'application n'accède même pas à internet.
+cover: ../../assets/projects/nowayback.png
+categories: [games, web]
+stack: [Kotlin]
+year: '2026'
+trailer:
+  en: https://nowayback.app/assets/video/trailer-en.mp4
+  fr: https://nowayback.app/assets/video/trailer-fr.mp4
+links:
+  website: https://nowayback.app/
