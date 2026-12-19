@@ -3,7 +3,8 @@ import type { Lang } from '../i18n/ui';
 type Entry = {
   period: string;
   role: Record<Lang, string>;
-  org: string;
+  /** Company or school; translated when it is not a proper name. */
+  org: string | Record<Lang, string>;
   url?: string;
   text: Record<Lang, string>;
   /** Related project page (slug), if any. */
@@ -12,16 +13,15 @@ type Entry = {
   draft?: boolean;
 };
 
-/** Most recent first. */
+/** Most recent first. Kept in line with the resume (cv.html, cv.en.html). */
 export const experience: Entry[] = [
   {
     period: '2026 — today',
-    role: { en: 'Entrepreneur', fr: 'Entrepreneur' },
-    org: 'Ekko',
-    url: 'https://ekkoapp.org/',
+    role: { en: 'Freelance developer', fr: 'Développeur indépendant' },
+    org: { en: 'Self-employed', fr: 'Auto-entrepreneur' },
     text: {
-      en: '“Your view of the ocean.” A community app to share, identify and record marine discoveries, in service of learning and ocean preservation.',
-      fr: '« Votre regard sur l’océan. » Application communautaire pour partager, identifier et recenser les découvertes marines, au service de l’apprentissage et de la préservation des océans.',
+      en: 'Founder of Ekko (non-profit): a community app to identify and record marine discoveries, supporting learning and ocean conservation. Website development, DevOps: Linux hosting, monitoring, maintenance.',
+      fr: 'Fondateur d’Ekko (association) : application communautaire pour identifier et recenser les découvertes marines, au service de l’apprentissage et de la préservation des océans. Développement de sites, DevOps : hébergement Linux, supervision, maintenance.',
     },
     project: 'ekko',
   },
@@ -39,14 +39,14 @@ export const experience: Entry[] = [
   {
     period: '2019 — 2020',
     role: {
-      en: 'R&D engineer, vision & augmented reality (work-study)',
-      fr: 'Ingénieur R&D, vision & réalité augmentée (alternance)',
+      en: 'R&D engineer, sensors & integration (work-study)',
+      fr: 'Ingénieur R&D, capteurs et intégration (alternance)',
     },
     org: 'IRT b<>com',
     url: 'https://b-com.com/',
     text: {
-      en: 'Immersive Medical Technologies lab. Contributed to SolAR, an open-source C++17 computer vision framework: Unity plugin for Android, continuous integration, modules and samples for Intel RealSense depth cameras.',
-      fr: 'Laboratoire Immersive Medical Technologies. Contribution à SolAR, framework open source C++17 de vision par ordinateur : plugin Unity pour Android, intégration continue, modules et samples pour les caméras de profondeur Intel RealSense.',
+      en: 'Integration of sensors (depth, thermal) into SolAR, an open-source, real-time augmented reality framework in C++17: acquisition, configuration, reusable modules. On-site calibration and trade-show demonstrations for industrial customers.',
+      fr: 'Intégration de capteurs (profondeur, thermique) pour SolAR, un framework open source temps réel de réalité augmentée en C++17 : acquisition, paramétrage, modules réutilisables. Calibration sur sites et démonstrations sur salon devant des clients industriels.',
     },
     project: 'bcom',
   },
@@ -63,12 +63,12 @@ export const experience: Entry[] = [
   },
   {
     period: '2017 — 2020',
-    role: { en: 'Engineering degree, digital imaging', fr: 'Diplôme d’ingénieur, imagerie numérique' },
+    role: { en: 'Engineering degree, computing & imaging', fr: 'Diplôme d’ingénieur, informatique et imagerie' },
     org: 'ESIR, Université de Rennes',
     url: 'https://esir.univ-rennes.fr/',
     text: {
-      en: 'Computer vision, image processing, video compression, management.',
-      fr: 'Vision par ordinateur, traitement d’images, compression vidéo, management.',
+      en: 'Signal and image processing, computer vision, project and team management.',
+      fr: 'Traitement du signal et des images, vision par ordinateur, gestion de projet, management.',
     },
   },
   {
@@ -87,8 +87,8 @@ export const experience: Entry[] = [
     org: 'Mu-Test',
     url: 'http://www.mu-test.com/',
     text: {
-      en: '4-month internship in automated test equipment (ATE): improved and trialled validation procedures for electronic components. FPGA and embedded systems programming.',
-      fr: 'Stage de 4 mois dans le test automatisé (ATE) : amélioration et expérimentation de procédures de validation de composants électroniques. Programmation de FPGA et de systèmes embarqués.',
+      en: '4-month internship on automated test equipment (ATE): validation procedures for electronic components, measurement and analysis of results. FPGA and embedded systems programming.',
+      fr: 'Stage de 4 mois sur des bancs de test automatisés (ATE) : procédures de validation de composants électroniques, mesures et interprétation des résultats. Programmation de FPGA et de systèmes embarqués.',
     },
     project: 'mutest',
   },
@@ -101,8 +101,9 @@ export const experience: Entry[] = [
     org: 'IUT, Université Jean-Monnet',
     url: 'https://iut.univ-st-etienne.fr/',
     text: {
-      en: 'Saint-Étienne: electronics, robotics, energy, electrical engineering, automation, embedded systems.',
-      fr: 'Saint-Étienne : électronique, robotique, énergie, électrotechnique, automatisme, systèmes embarqués.',
+      en: 'Saint-Étienne: electrical engineering, automation, control systems, energy, microcontrollers, computing. DUT project: a web HMI for battery monitoring.',
+      fr: 'Saint-Étienne : électrotechnique, automatisme, régulation, énergie, microcontrôleurs, informatique. Projet de DUT : une IHM web de supervision de batteries.',
     },
+    project: 'monitoring',
   },
 ];

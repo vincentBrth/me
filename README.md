@@ -16,7 +16,7 @@ My portfolio: profile, experience, projects and resume, in English and French.
 - **Projects** in chronological order, with domain filters, a "Selection" filter and badges
   (Selection, Open source, Work in progress). Archived projects are listed below the grid.
 - **Project pages** with video, WebGL game, links, downloads and screenshots.
-- **Resume** written in HTML, in French (`cv.html`, served at `/me/cv/`) and English (`cv.en.html`, served at `/me/cv/en/`), exported to PDF at every build.
+- **Resume** written in HTML, in French (`cv.html`, served at `/me/cv/`) and English (`cv.en.html`, served at `/me/cv/en/`), exported to PDF at every build. Previous versions are kept in `archive/`.
 - **Email signature** at `/me/card/` (FR) and `/me/card/en/` (EN): copy it (rich or HTML), download it as PDF or add it to contacts (.vcf).
 - Light and dark themes, mobile menu, smooth page transitions (in browsers that support them).
 - **Console easter egg** (`src/components/ConsoleEgg.astro`): open the browser console and type `vincent.help()`.
@@ -118,6 +118,7 @@ language redirect and legacy links.
 ## Project structure
 
 ```
+archive/                previous resumes, named after the month they were replaced (neither built nor served)
 cv.html, cv.en.html     resume in French and English (HTML, A4)
 public/                 files served as is: icons, email signature images
 scripts/                postbuild (PDF, sharing images), smoke test, demo recording

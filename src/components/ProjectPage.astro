@@ -14,6 +14,7 @@ const { project, lang } = Astro.props;
 const t = useTranslations(lang);
 const { data } = project;
 const title = data.title[lang];
+const trailer = data.trailer?.[lang];
 
 // Archived projects keep their page but are left out of the previous/next navigation.
 const all = (await getProjects()).filter((p) => !p.data.archived || p.id === project.id);
@@ -67,14 +68,20 @@ const gallery = await Promise.all(
     <div class="layout">
       <div class="main">
         {
-          data.video ? (
-            <div class="embed" style={`view-transition-name: cover-${project.id}`} data-youtube={data.video} data-title={`${t('project.video')} — ${title}`}>
+          data.video || trailer ? (
+            <div
+              class="embed"
+              style={`view-transition-name: cover-${project.id}`}
+              data-youtube={data.video}
+              data-file={data.video ? undefined : trailer}
+              data-title={`${t('project.video')} — ${title}`}
+            >
               {data.cover && <Image src={data.cover} alt="" widths={[640, 960, 1280]} sizes="(min-width: 1000px) 720px, 100vw" />}
               <div class="play">
                 <button type="button" class="btn btn-accent">
                   <Icon name="play" /> {t('project.playVideo')}
                 </button>
-                <small>{t('project.videoHint')}</small>
+                <small>{data.video ? t('project.videoHint') : `${t('project.videoFrom')} ${new URL(trailer!).hostname}.`}</small>
               </div>
             </div>
           ) : data.webgl ? (
@@ -194,9 +201,19 @@ const gallery = await Promise.all(
 
 
 <script>
-  // YouTube is only contacted once the visitor asks for the video.
-  document.querySelectorAll<HTMLElement>('[data-youtube]').forEach((el) => {
+  // The video host is only contacted once the visitor asks for the video.
+  document.querySelectorAll<HTMLElement>('[data-youtube], [data-file]').forEach((el) => {
     el.querySelector('button')?.addEventListener('click', () => {
+      if (el.dataset.file) {
+        const video = document.createElement('video');
+        video.src = el.dataset.file;
+        video.title = el.dataset.title ?? '';
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        el.replaceChildren(video);
+        return;
+      }
       const frame = document.createElement('iframe');
       frame.src = `https://www.youtube-nocookie.com/embed/${el.dataset.youtube}?autoplay=1`;
       frame.title = el.dataset.title ?? '';
@@ -321,6 +338,7 @@ const gallery = await Promise.all(
     background: #000;
   }
   .embed :global(iframe),
+  .embed :global(video),
   .embed :global(img) {
     position: absolute;
     inset: 0;

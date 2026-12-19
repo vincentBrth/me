@@ -17,6 +17,7 @@ cover: ../../assets/projects/contest-arena.webp
 categories: [web]
 stack: [Vue, Nuxt, Tailwind, Firebase, Python]
 year: '2022'
+video: wxbMs9q6uCc
 links:
   source: https://github.com/vincentBrth/ContestArena
   demo: https://contestarena.web.app/

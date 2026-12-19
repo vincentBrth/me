@@ -20,7 +20,7 @@ const openSource = isOpenSource(project);
 // What the visitor will find on the project page.
 const has: { icon: IconName; label: string }[] = [
   data.webgl && { icon: 'gamepad' as const, label: t('project.has.play') },
-  data.video && { icon: 'video' as const, label: t('project.has.video') },
+  (data.video || data.trailer) && { icon: 'video' as const, label: t('project.has.video') },
   data.links.website && { icon: 'globe' as const, label: t('project.website') },
   data.links.demo && { icon: 'arrow-up-right' as const, label: t('project.has.demo') },
   data.links.download && { icon: 'download' as const, label: t('project.has.download') },

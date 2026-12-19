@@ -37,6 +37,8 @@ const projects = defineCollection({
         .default({}),
       /** YouTube video id. */
       video: z.string().optional(),
+      /** Video file per language, hosted elsewhere and played in place of a YouTube video. */
+      trailer: z.object({ en: z.url(), fr: z.url() }).optional(),
       /** URL of a playable WebGL build, loaded on demand. */
       webgl: z.url().optional(),
       /** Extra screenshots shown on the project page. */

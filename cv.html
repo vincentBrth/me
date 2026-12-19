@@ -4,15 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vincent Berthet – CV – Vision · Robotique · Énergie</title>
+  <title>Vincent Berthet – CV – Énergie · Supervision · Automatisme</title>
   <!--
-  CV en HTML/CSS. Export PDF : Chrome/Edge > Imprimer > "Enregistrer au format PDF",
-  Marges : Aucune, cocher "Graphiques d'arrière-plan". Les liens restent cliquables dans le PDF.
-  Ligne de commande :
-  google-chrome --headless --no-pdf-header-footer --print-to-pdf=CV_Vincent_Berthet.pdf cv-vincent-berthet.html
+  Resume in HTML/CSS, in French. English version: cv.en.html. Previous versions: archive/.
+  PDF export: Chrome/Edge > Print > "Save as PDF", Margins: None, tick "Background graphics".
+  Links stay clickable in the PDF. From the command line:
+  google-chrome --headless --no-pdf-header-footer --print-to-pdf=CV_BERTHET_Vincent.pdf cv.html
 -->
   <style>
-    /* Police Inter embarquée (sous-ensemble latin, contours TrueType) : PDF identique partout et bien lu par les logiciels de tri */
+    /* Inter embedded (latin subset, TrueType outlines): identical PDF everywhere, and readable by applicant tracking systems */
     @font-face {
       font-family: "InterCV";
       font-weight: 400;
@@ -55,6 +55,7 @@
       --amber: #2fbf71;
       --amber-dark: #0f9d58;
       --ink: #1b2226;
+      --ink-soft: #3c4650;
       --muted: #5b6670;
       --side: #f3f6f4;
       --line: #dbe3de;
@@ -97,7 +98,7 @@
       margin: 12mm auto;
       background: #fff;
       display: grid;
-      grid-template-columns: 58mm 1fr;
+      grid-template-columns: 56mm 1fr;
       grid-template-rows: auto 1fr;
       overflow: hidden;
       box-shadow: 0 4px 24px rgba(0, 0, 0, .15);
@@ -114,7 +115,7 @@
       }
     }
 
-    /* ---------- décor circuit imprimé (purement décoratif) ---------- */
+    /* ---------- corner decoration (purely decorative) ---------- */
     .pcb {
       position: absolute;
       top: 0;
@@ -124,7 +125,7 @@
       pointer-events: none;
     }
 
-    /* ---------- EN-TÊTE ---------- */
+    /* ---------- HEADER ---------- */
     header {
       grid-column: 1 / -1;
       display: grid;
@@ -260,14 +261,14 @@
       text-decoration: none;
     }
 
-    /* ---------- titres de section façon terminal ---------- */
+    /* ---------- terminal-style section headings ---------- */
     h2 {
       font-size: 11pt;
       font-weight: 800;
       line-height: 1;
       letter-spacing: -.01em;
       color: var(--ink);
-      margin: 0 0 2.2mm;
+      margin: 0 0 1.8mm;
       display: flex;
       align-items: center;
       gap: 1.6mm;
@@ -290,10 +291,10 @@
     }
 
     section+section {
-      margin-top: 3.4mm;
+      margin-top: 2.8mm;
     }
 
-    /* ---------- COLONNE GAUCHE ---------- */
+    /* ---------- LEFT COLUMN ---------- */
     aside {
       background: var(--side);
       padding: 4.2mm 4.5mm 4mm 6.5mm;
@@ -301,17 +302,21 @@
     }
 
     main {
-      padding: 4.2mm 9mm 4mm 6.5mm;
+      padding: 3.6mm 9mm 3mm 6.5mm;
     }
 
     main section+section {
-      margin-top: 3.4mm;
+      margin-top: 3.0mm;
+    }
+
+    aside h2 {
+      margin-bottom: 2.0mm;
     }
 
     aside h3 {
       font-size: 8.7pt;
       font-weight: 700;
-      margin: 2.2mm 0 .9mm;
+      margin: 2.5mm 0 1mm;
     }
 
     aside h3:first-of-type {
@@ -333,10 +338,10 @@
       margin-right: .6mm;
     }
 
-    /* puces en forme de pastilles à souder */
+    /* bullets shaped like solder pads */
     aside li {
       font-size: 8.3pt;
-      margin-bottom: .4mm;
+      margin-bottom: .42mm;
       padding-left: 3.4mm;
       background: radial-gradient(circle, var(--green) 0 .62mm, transparent .7mm) no-repeat .2mm .3em / 1.5mm 1.5mm;
     }
@@ -344,7 +349,7 @@
     .tags {
       display: flex;
       flex-wrap: wrap;
-      gap: .8mm;
+      gap: .9mm;
     }
 
     .tags span {
@@ -355,16 +360,15 @@
       padding: 0 1mm;
     }
 
+    /* The few skills that speak directly to the role: lifted by fill and border only. */
     .tags span.hl {
       border-color: var(--green);
       background: var(--green-soft);
-      color: var(--green-dark);
-      font-weight: 700;
     }
 
-    /* ---------- COLONNE DROITE ---------- */
+    /* ---------- RIGHT COLUMN ---------- */
     .job {
-      margin-bottom: 2.3mm;
+      margin-bottom: 2.0mm;
     }
 
     .job-head {
@@ -392,7 +396,7 @@
       font-size: 8.3pt;
       color: var(--green-dark);
       font-weight: 600;
-      margin: .2mm 0 .8mm;
+      margin: .2mm 0 .7mm;
     }
 
     .job ul {
@@ -405,7 +409,7 @@
       margin-bottom: .1mm;
     }
 
-    /* Puce "▸" dessinée en CSS : le caractère n'est pas dans l'Inter embarquée et sa police de secours change d'une machine à l'autre */
+    /* "▸" bullet drawn in CSS: the character is missing from the embedded Inter, and its fallback font differs between machines */
     .job li::before {
       content: "";
       position: absolute;
@@ -423,6 +427,7 @@
 
     b.k {
       font-weight: 700;
+      color: var(--ink-soft);
     }
 
     .projects {
@@ -435,7 +440,7 @@
       border: 1.5px solid var(--line);
       border-top: 3px solid var(--amber);
       border-radius: 1.8mm;
-      padding: 1.6mm 2mm 1.8mm;
+      padding: 1.5mm 2mm 1.7mm;
     }
 
     .proj h3 {
@@ -460,7 +465,7 @@
     }
 
 
-    /* ---------- frise du parcours façon piste de circuit ---------- */
+    /* ---------- career timeline, drawn like a circuit track ---------- */
     .route {
       grid-column: 1 / -1;
       list-style: none;
@@ -537,7 +542,7 @@
 
     /* ---------- QR code ---------- */
     .qr-box {
-      margin-top: 3.6mm;
+      margin-top: 1.8mm;
       display: flex;
       align-items: center;
       gap: 2.6mm;
@@ -574,7 +579,7 @@
       margin-top: 1mm;
     }
 
-    /* À SUPPRIMER une fois complété : le surlignage jaune signale le texte à remplacer */
+    /* TO REMOVE once filled in: the yellow highlight marks text still to be replaced */
     .todo {
       background: #fff3a6;
     }
@@ -584,21 +589,21 @@
 <body>
   <div class="page">
 
-    <!-- pistes de circuit imprimé décoratives -->
+    <!-- decoration: a fieldbus and its devices (sensor, valve, meter) -->
     <svg class="pcb" viewBox="0 0 300 172" aria-hidden="true">
       <g fill="none" stroke="#d6ece0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M300 22 H230 L210 42 H150" />
-        <path d="M300 44 H245 L225 64 H190 L176 78" />
-        <path d="M300 66 H262 L248 80 V112 L232 128 H206" />
-        <path d="M300 92 H280 V140 L266 154 H240" />
-        <path d="M262 0 V12 L250 24" />
+        <path d="M300 26 H214 L198 42 H150" />
+        <path d="M300 58 H242" />
+        <path d="M242 58 V86" />
+        <path d="M300 92 H268 V128 L252 144 H214" />
+        <path d="M198 42 V70" />
+        <path d="M262 26 V8" />
       </g>
-      <g fill="#fff" stroke="#bfe0cd" stroke-width="3">
-        <circle cx="150" cy="42" r="5" />
-        <circle cx="176" cy="78" r="5" />
-        <circle cx="206" cy="128" r="5" />
-        <circle cx="240" cy="154" r="5" />
-        <circle cx="250" cy="24" r="5" />
+      <g fill="#fff" stroke="#bfe0cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="198" cy="78" r="8" />
+        <path d="M230 88 L254 106 L254 88 L230 106 Z" />
+        <circle cx="214" cy="144" r="8" />
+        <path d="M214 144 L219 139" />
       </g>
     </svg>
 
@@ -613,24 +618,15 @@
             <path d="M7 22 L13 2 M14 22 L20 2" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
               fill="none" />
           </svg><span class="first">Vincent</span> BERTHET <span class="meta">30 ans · Permis A &amp; B</span></h1>
-        <p class="headline"><span class="brace">{</span> Ingénieur R&D logiciel C/C++ · Vision <svg class="octopus"
-            viewBox="0 0 36 36" role="img" aria-label="🐙">
-            <path fill="#553788" d="M10 12c3 5 0 10.692-3 9.692s-4 2-1 3 9.465-.465 13-4c1-1 2-1 2-1L10 12z" />
-            <path fill="#553788" d="M26 12c-3 5 0 10.692 3 9.692s4 2 1 3-9.465-.465-13-4c-1-1-2-1-2-1L26 12z" />
-            <path fill="#744EAA"
-              d="M30.188 16c-3 5 0 10.692 3 9.692s4 2 1 3-9.465-.465-13-4c-1-1-2-1-2-1l11-7.692zM5.812 16c3 5 0 10.692-3 9.692s-4 2-1 3 9.465-.465 13-4c1-1 2-1 2-1L5.812 16z" />
-            <path fill="#9266CC"
-              d="M33.188 31.375c-2.729.91-6.425-5.626-4.812-10.578C30.022 17.554 31 13.94 31 11c0-7.18-5.82-11-13-11S5 3.82 5 11c0 2.94.978 6.554 2.624 9.797 1.613 4.952-2.083 11.488-4.812 10.578-3-1-4 3-1 4s8.31-.627 12-4c2.189-2 4.189-2 4.189-2s2 0 4.188 2c3.69 3.373 9 5 12 4s1.999-5-1.001-4z" />
-            <circle cx="14" cy="21" r="2" fill="#292F33" />
-            <circle cx="22" cy="21" r="2" fill="#292F33" />
-          </svg> <span class="brace">}</span></p>
+        <p class="headline"><span class="brace">{</span> Ingénieur R&amp;D logiciel C/C++ · Supervision <span
+            class="brace">}</span></p>
         <dl class="target">
           <dt>Recherche</dt>
-          <dd>Poste ou contrat pro, avec montée en compétences</dd>
+          <dd>Intégration et mise en service de GTB</dd>
           <dt>Domaines</dt>
-          <dd>Vision · Robotique · Énergie</dd>
+          <dd>Énergie · Supervision · Automatisme</dd>
           <dt>Secteur</dt>
-          <dd>Rhône-Alpes</dd>
+          <dd>Saint-Étienne et région AURA · déplacements sans contrainte</dd>
         </dl>
       </div>
       <ol class="route" aria-label="Parcours">
@@ -639,8 +635,7 @@
         <li><span class="yr">2017</span><b>Ingénieur TI</b><span class="sub">Imagerie numérique</span></li>
         <li><span class="yr">2019</span><b>R&amp;D</b><span class="sub">b&lt;&gt;com · ATEME</span></li>
         <li><span class="yr">2026</span><b>Entrepreneuriat</b><span class="sub">Ekko</span></li>
-        <li class="next"><span class="yr">Prochaine étape</span><span class="sub">Vision · Robotique · Énergie</span>
-        </li>
+        <li class="next"><span class="yr">Prochaine étape</span><span class="sub">GTB · Énergie</span></li>
       </ol>
       <ul class="contact">
         <li><svg viewBox="0 0 24 24">
@@ -661,7 +656,7 @@
       </ul>
     </header>
 
-    <!-- ================= COLONNE GAUCHE ================= -->
+    <!-- ================= LEFT COLUMN ================= -->
     <aside>
       <section>
         <h2>Compétences</h2>
@@ -677,61 +672,61 @@
 
         <h3>Techniques</h3>
         <div class="tags">
-          <span>Linux</span>
-          <span>C/C++17</span>
+          <span class="hl">Linux</span>
+          <span class="hl">Réseaux IP</span>
+          <span class="hl">Supervision / IHM</span>
+          <span class="hl">Grafana</span>
+          <span>SQL</span>
           <span>Python</span>
-          <span>Rust</span>
+          <span>Web / TypeScript</span>
+          <span>Qt</span>
+          <span>Docker</span>
+          <span>C/C++17</span>
+          <span>Cloud</span>
           <span>Go</span>
+          <span>Rust</span>
           <span>LLM/Agent IA</span>
           <span>OpenCV</span>
-          <span>OpenGL</span>
-          <span>Web fullstack</span>
-          <span>Cloud</span>
-          <span>SQL</span>
-          <span>Docker</span>
-          <span>Kubernetes</span>
-          <span>3D</span>
         </div>
 
         <h3>Expertise</h3>
         <ul>
-          <li>Vision par ordinateur</li>
-          <li>Capteurs 3D</li>
-          <li>Architecture de solution</li>
-          <li>Systèmes embarqués</li>
+          <li>Mesure et instrumentation</li>
+          <li>Diagnostic et dépannage</li>
           <li>Énergie</li>
+          <li>Systèmes embarqués</li>
           <li>Électronique</li>
-          <li>Industrialisation</li>
+          <li>Interventions sur site</li>
+          <li>Architecture de solution</li>
+          <li>Vision par ordinateur</li>
         </ul>
 
         <h3>Certifications &amp; formations</h3>
         <ul>
           <li>Secouriste (PSC1)</li>
-          <li>Méthodes agiles, Scrum</li>
         </ul>
       </section>
 
       <section>
         <h2>Communication</h2>
         <ul>
-          <li>Français</li>
-          <li>Anglais (courant)</li>
-          <li>Italien, espagnol (bases+)</li>
+          <li>Français · Anglais courant</li>
+          <li>Relation client et fournisseurs</li>
         </ul>
       </section>
 
       <section>
         <h2>Ce qui m'anime… </h2>
         <ul class="hashtags">
-          <li><b>#sport</b> volley, moto, voile, canyoning, plongée, HIIT</li>
-          <li><b>#stratégie</b> jeux de société, jeux vidéo</li>
-          <li><b>#bricolage</b> DIY, bois, mécanique</li>
+          <li><b>#sport</b> volley, voile, moto, canyoning, plongée, HIIT</li>
+          <li><b>#jeux</b> jeux de société, jeux vidéo, pétanque, palet breton</li>
+          <li><b>#bricolage</b> électronique, bois, mécanique</li>
           <li><b>#art</b> documentaire, histoire, SF, animation, punk, rock</li>
           <li><b>#cuisine</b> tout.</li>
           <li><b>#psychologie</b> sociale, positive</li>
         </ul>
       </section>
-      <!-- QR code : pointe vers ton portail. Pour changer l'adresse : python3 qr_svg.py "URL" qr.svg puis remplace ce <svg> -->
+
       <a class="qr-box" href="https://vincentbrth.github.io/me/">
         <svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
           <rect width="100%" height="100%" fill="#fff" />
@@ -1150,18 +1145,16 @@
       </a>
     </aside>
 
-    <!-- ================= COLONNE DROITE ================= -->
+    <!-- ================= RIGHT COLUMN ================= -->
     <main>
       <section>
         <h2>Profil</h2>
         <p>
-          Ingénieur <b class="k">R&amp;D logiciel C/C++</b> avec plus de 6 ans d'expérience en vision par ordinateur
-          et diffusion vidéo temps réel, puis fondateur de l'application Ekko.
-          Formé initialement en <b class="k">génie électrique et informatique industrielle</b>, je souhaite m'ancrer
-          en Rhône-Alpes et revenir à des projets concrets qui me passionnent : <b class="k">l'énergie, la vision ou la
-            robotique</b>.
-          J'ai l'habitude de prendre des initiatives, d'encadrer, de transmettre et d'apprendre vite. Je compte sur mon
-          énergie et mon parcours pour m'adapter rapidement et contribuer à de beaux projets !
+          Ingénieur logiciel, principalement C/C++, depuis six ans, dont cinq sur un produit exploité 24/7 à grande
+          échelle. Je suis aussi curieux et manuel : j'aime comprendre comment fonctionne un système, construire une
+          infrastructure et partager ce que j'apprends, en équipe comme avec les clients. J'ai toujours un projet en
+          cours qui relie le numérique au réel. Ceci m'amène vers la GTB, un domaine que j'ai découvert récemment, qui
+          allie industrie, écologie et défi technologique, à l'échelle locale. Je serais heureux d'y contribuer et d'y trouver ma place.
         </p>
       </section>
 
@@ -1178,7 +1171,7 @@
           </div>
           <div class="proj">
             <h3>Serveur auto-hébergé</h3>
-            <p>Linux, Docker : hébergement de projets open source pour favoriser ma confidentialité.</p>
+            <p>Linux, Docker, réseau : hébergement de mes projets open source, domotique.</p>
           </div>
         </div>
       </section>
@@ -1188,48 +1181,55 @@
 
         <div class="job">
           <div class="job-head">
-            <h3>Fondateur d'Ekko : votre regard sur l'Océan</h3><span class="when">2026 – auj.</span>
+            <h3>Développeur indépendant</h3><span class="when">2026 – auj.</span>
           </div>
-          <p class="where">SASU · <a href="https://app.ekkoapp.org/">ekkoapp.org</a></p>
+          <p class="where">Auto-entrepreneur</p>
           <ul>
-            <li>Application communautaire pour partager, identifier et recenser les découvertes marines, au service de
-              l'apprentissage et de la préservation des océans.</li>
+            <li><b class="k">Fondateur d'Ekko</b> (association) : application
+              communautaire pour identifier et recenser les découvertes marines, au service de l'apprentissage et de la
+              <b class="k">préservation des océans</b>.
+            </li>
+            <li>Développement de sites, DevOps : hébergement Linux, supervision, maintenance.</li>
           </ul>
         </div>
 
         <div class="job">
           <div class="job-head">
-            <h3>Ingénieur R&amp;D : OTT, cloud DVR</h3><span class="when">2021 – 2026</span>
+            <h3>Ingénieur R&amp;D logiciel : diffusion vidéo</h3><span class="when">2021 – 2026</span>
           </div>
           <p class="where">ATEME · Rennes (35) · CDI</p>
           <ul>
-            <li>Développement d'un produit de diffusion vidéo utilisé par France TV, Canal+, Arte, Netflix…</li>
-            <li>Architecture microservices haute disponibilité et faible latence ; encadrement de la qualité.</li>
-            <li>Proxy-manager : encadrement de l'équipe et montée en compétences des profils.</li>
+            <li>Développement d'un produit de diffusion vidéo exploité 24/7 (Arte, Canal+, Netflix, Apple…)</li>
+            <li>Architecture microservices haute disponibilité et faible latence ; <b class="k">supervision en
+                production et astreinte</b> : métriques, alarmes, diagnostic et résolution d'incidents.</li>
+            <li>Encadrement de la qualité produit, de l'équipe et des nouveaux arrivants : formation, documentation,
+              comptes rendus et suivi des remontées terrain.</li>
           </ul>
         </div>
 
         <div class="job">
           <div class="job-head">
-            <h3>Ingénieur R&amp;D : vision &amp; réalité augmentée</h3><span class="when">2019 – 2020</span>
+            <h3>Ingénieur R&amp;D : capteurs et intégration</h3><span class="when">2019 – 2020</span>
           </div>
-          <p class="where">b&lt;&gt;com · Rennes (35) · Contrat de professionnalisation</p>
+          <p class="where">Institut de Recherche Technologique b&lt;&gt;com · Rennes (35) · Contrat de
+            professionnalisation</p>
           <ul>
-            <li>Contribution à SolAR, framework open source multi-plateforme de vision par ordinateur temps réel en
-              C++17 destiné à l'industrie européenne.</li>
-            <li>Portage Android de SolAR (compilation croisée C++ / NDK), plugin Unity, modules pour caméras de profondeur Intel RealSense, démonstrations en salon.
+            <li>Intégration de <b class="k">capteurs</b> (profondeur, thermique) pour un framework open source temps
+              réel de réalité augmentée en C++17 : acquisition, paramétrage, modules réutilisables.</li>
+            <li><b class="k">Calibration sur sites</b> et <b class="k">démonstrations</b> sur salon devant des
+              clients industriels.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Test électronique et développement logiciel</h3><span class="when">2016</span>
+          </div>
+          <p class="where">Mu-Test · Saint-Just-Malmont (43) · Stage de 4 mois</p>
+          <ul>
+            <li><b class="k">Bancs de test automatisés (ATE)</b> : procédures de validation de composants électroniques,
+              mesures et interprétation des résultats. Programmation de <b class="k">FPGA et systèmes embarqués</b>.
             </li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-head">
-            <h3>Développeur logiciel et test électronique</h3><span class="when">2016</span>
-          </div>
-          <p class="where">Mu-Test · Saint-Just-Malmont (43) · Stage</p>
-          <ul>
-            <li>Automated Test Equipment : amélioration et expérimentation de procédures de validation de composants
-              électroniques. Programmation de FPGA et de systèmes embarqués.</li>
           </ul>
         </div>
 
@@ -1240,18 +1240,18 @@
 
         <div class="job">
           <div class="job-head">
-            <h3>Diplôme d'ingénieur : imagerie numérique</h3><span class="when">2017 – 2020</span>
+            <h3>Diplôme d'ingénieur : informatique et imagerie</h3><span class="when">2017 – 2020</span>
           </div>
           <p class="where">ESIR, Université de Rennes · Rennes (35)</p>
-          <p>Vision par ordinateur, traitement d'images, compression vidéo, management.</p>
+          <p>Traitement du signal et des images, vision par ordinateur, gestion de projet, management.</p>
         </div>
 
         <div class="job">
           <div class="job-head">
             <h3>BSc Computer Games Development</h3><span class="when">2016 – 2017</span>
           </div>
-          <p class="where">University of the West of Scotland, Glasgow</p>
-          <p>Project management, Game Design, GUI Design, Level Design and 3D Development.</p>
+          <p class="where">University of the West of Scotland, Glasgow · ERASMUS</p>
+          <p>Gestion de projet, conception d'interfaces, projets au sein d'équipes internationales.</p>
         </div>
 
         <div class="job">
@@ -1259,7 +1259,7 @@
             <h3>DUT Génie Électrique et Informatique Industrielle</h3><span class="when">2014 – 2016</span>
           </div>
           <p class="where">IUT, Université Jean-Monnet, Saint-Étienne (42)</p>
-          <p>Électronique, robotique, énergie, électrotechnique, automatisme, systèmes embarqués.</p>
+          <p>Électrotechnique, automatisme, régulation, énergie, micro-contrôleur, informatique.</p>
         </div>
       </section>
     </main>
