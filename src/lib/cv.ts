@@ -39,6 +39,7 @@ function monoFontCss(): string {
 /**
  * The resume written by hand in `cv.html` or `cv.en.html` (repository root), unchanged except for:
  * - emojis drawn as images (see above);
+ * - `public/…` image paths, which work when the file is opened directly, pointed at the served files;
  * - a `noindex` tag, since it contains personal contact details;
  * - a small toolbar (back to the site, other language, download as PDF), hidden when printing.
  * The PDF itself is generated after the build by scripts/postbuild.mjs.
@@ -49,7 +50,7 @@ export function renderCv(lang: Lang): string {
   const raw = readFileSync(join(process.cwd(), cv.file), 'utf8');
 
   // Only the <body> may contain emojis worth replacing (the <head> holds base64 fonts).
-  const html = raw.replace(/(<body[^>]*>)([\s\S]*)(<\/body>)/i, (_, open, body, close) => open + inlineEmoji(body) + close);
+  const html = raw.replace(/(<body[^>]*>)([\s\S]*)(<\/body>)/i, (_, open, body, close) => open + inlineEmoji(body).replaceAll('src="public/', `src="${base}/`) + close);
 
   const head = `<meta name="robots" content="noindex">
 <link rel="icon" href="${base}/favicon.ico" sizes="32x32">

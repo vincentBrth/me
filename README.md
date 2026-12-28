@@ -57,6 +57,7 @@ delete the `.astro/` folder and start it again.
 | Projects                                                    | `src/content/projects/*.yaml` |
 | Project images                                              | `src/assets/projects/`        |
 | Resume (FR / EN)                                            | `cv.html` / `cv.en.html`      |
+| Resume photo                                                | `public/cv/photo.jpg`         |
 
 ### Projects
 
@@ -120,7 +121,7 @@ language redirect and legacy links.
 ```
 archive/                previous resumes, named after the month they were replaced (neither built nor served)
 cv.html, cv.en.html     resume in French and English (HTML, A4)
-public/                 files served as is: icons, email signature images
+public/                 files served as is: icons, resume photo, email signature images
 scripts/                postbuild (PDF, sharing images), smoke test, demo recording
 src/
   assets/               photo, logo, project images
