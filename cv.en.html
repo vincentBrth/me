@@ -295,10 +295,20 @@
     }
 
     /* ---------- LEFT COLUMN ---------- */
+    /* The free height of the column is shared out evenly between its blocks (space-between), and the
+       bottom padding puts the bottom of the QR code level with the last line of the right column.
+       Re-measure that padding whenever the length of the right column changes. */
     aside {
       background: var(--side);
-      padding: 4.2mm 4.5mm 4mm 6.5mm;
+      padding: 4.2mm 4.5mm 5.3mm 6.5mm;
       border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    aside > section+section {
+      margin-top: 0;
     }
 
     main {
@@ -486,14 +496,17 @@
       background-size: 50% .7mm;
     }
 
+    /* Dashes drawn as an SVG stroke, not a repeating-linear-gradient: Chromium exports that as a
+       function-based PDF shading that some viewers (pdf.js…) leave blank. 1.6mm dash, 1.2mm gap,
+       drawn outward from the border between the two items so the pattern stays even across it. */
     .route li:nth-last-child(2) {
       background:
         linear-gradient(var(--green), var(--green)) no-repeat 0 1.25mm / 50% .7mm,
-        repeating-linear-gradient(90deg, var(--green) 0 1.6mm, transparent 1.6mm 2.8mm) no-repeat 100% 1.25mm / 50% .7mm;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='100%25' x2='0' y1='50%25' y2='50%25' stroke='%230f9d58' stroke-width='9' stroke-dasharray='6.047 4.535'/%3E%3C/svg%3E") no-repeat 100% 1.25mm / 50% .7mm;
     }
 
     .route li:last-child {
-      background: repeating-linear-gradient(90deg, var(--green) 0 1.6mm, transparent 1.6mm 2.8mm) no-repeat 0 1.25mm / 50% .7mm;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cline x2='100%25' y1='50%25' y2='50%25' stroke='%230f9d58' stroke-width='9' stroke-dasharray='6.047 4.535' stroke-dashoffset='6.047'/%3E%3C/svg%3E") no-repeat 0 1.25mm / 50% .7mm;
     }
 
     .route li::before {
@@ -542,7 +555,6 @@
 
     /* ---------- QR code ---------- */
     .qr-box {
-      margin-top: 1.8mm;
       display: flex;
       align-items: center;
       gap: 2.6mm;
@@ -630,7 +642,7 @@
       </div>
       <ol class="route" aria-label="Career path">
         <li><span class="yr">2014</span><b>Electrical eng.</b><span class="sub">DUT GEII</span></li>
-        <li><span class="yr">2016</span><b>International</b><span class="sub">BSc in Scotland</span></li>
+        <li><span class="yr">2016</span><b>Erasmus</b><span class="sub">BSc in Scotland</span></li>
         <li><span class="yr">2017</span><b>MSc Engineering</b><span class="sub">Digital imaging</span></li>
         <li><span class="yr">2019</span><b>R&amp;D</b><span class="sub">b&lt;&gt;com · ATEME</span></li>
         <li><span class="yr">2026</span><b>Entrepreneurship</b><span class="sub">Ekko</span></li>
@@ -677,6 +689,7 @@
           <span class="hl">Grafana</span>
           <span>SQL</span>
           <span>Python</span>
+          <span>OpenCV</span>
           <span>Web / TypeScript</span>
           <span>Qt</span>
           <span>Docker</span>
@@ -684,19 +697,16 @@
           <span>Cloud</span>
           <span>Go</span>
           <span>Rust</span>
-          <span>LLM agents</span>
-          <span>OpenCV</span>
+          <span>LLM / AI agents</span>
         </div>
 
         <h3>Expertise</h3>
         <ul>
+          <li>Solution architecture</li>
           <li>Sensors &amp; instrumentation</li>
-          <li>Troubleshooting</li>
-          <li>Energy</li>
+          <li>On-site troubleshooting</li>
           <li>Embedded systems</li>
           <li>Electronics</li>
-          <li>On-site interventions</li>
-          <li>Solution architecture</li>
           <li>Computer vision</li>
         </ul>
 
@@ -719,9 +729,8 @@
         <ul class="hashtags">
           <li><b>#sport</b> volleyball, sailing, HIIT, motorbike, canyoning, diving</li>
           <li><b>#games</b> board games, video games, pétanque, Breton palet</li>
-          <li><b>#DIY</b> electronics, woodwork, mechanics</li>
+          <li><b>#DIY</b> electronics, woodwork</li>
           <li><b>#art</b> documentaries, history, <span style="white-space:nowrap">sci-fi</span>, animation, punk, rock</li>
-          <li><b>#cooking</b> everything.</li>
           <li><b>#psychology</b> social, positive</li>
         </ul>
       </section>
@@ -1149,12 +1158,12 @@
       <section>
         <h2>Profile</h2>
         <p>
-          Software engineer working mainly in C/C++ for six years, five of them on a large-scale product running 24/7.
+          C/C++ software engineer in the video industry for six years, five of them on a large-scale product running 24/7.
           I am also curious and hands-on: I like to understand how a system works, build infrastructure and share
           what I learn, with my team as well as with clients. I always have a project on the go that connects the
           digital and the real world. This is what draws me to building management systems, a field I discovered
-          recently that combines industry, ecology and technical challenge, on a local scale. I would really like to
-          contribute and find my place in it.
+          recently that combines industry, ecology and technical challenge on a local scale. My personal projects have
+          given me a taste of it: I now want to make it my profession, commit to it fully and train for it.
         </p>
       </section>
 
@@ -1163,11 +1172,11 @@
         <div class="projects">
           <div class="proj">
             <h3>Home BMS supervision</h3>
-            <p>BACnet, Modbus <span style="white-space: nowrap">RS-485:</span> temperatures, plant watering, alarms, digital twin.</p>
+            <p>BACnet, Modbus <span style="white-space: nowrap">RS-485:</span> temperatures, plant watering, alarms, dashboard.</p>
           </div>
           <div class="proj">
-            <h3>6-axis robotic arm</h3>
-            <p>An arm that writes down a dictation: inverse kinematics and motor control.</p>
+            <h3>Robotics design</h3>
+            <p>A 6-axis arm that writes down a dictation: inverse kinematics and motor control.</p>
           </div>
           <div class="proj">
             <h3>Eco-building</h3>
@@ -1247,7 +1256,6 @@
             <h3>BSc Computer Games Development</h3><span class="when">2016 – 2017</span>
           </div>
           <p class="where">University of the West of Scotland · Glasgow, UK · Erasmus</p>
-          <p>Project management, interface design, projects within international teams.</p>
         </div>
 
         <div class="job">
